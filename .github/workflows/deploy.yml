@@ -22,34 +22,7 @@ jobs:
       - name: Copy files with SSH
         uses: easingthemes/ssh-deploy@main
         env:
-          SSH_PRIVATE_KEY: |
-            -----BEGIN RSA PRIVATE KEY-----
-            MIIEpAIBAAKCAQEAm3U0D1Wl59c9hAkOR2vvCpiXuzEE3HGeFmYqj2JpSSyFFYYf
-            I8FvQdVW6DzsReMsX1DCvKjF1GfovSpe9m0jbGdOR15gHhUKWt0lm3nrH9cRr6ZL
-            dFVue/Z9/OjBb1NsmTcJ3jrtxjSSwaXn1La7tKd5r7hes8W4FFui3OcCoeBFC2Eg
-            OYHGOkUpD72AkfncGGOgrJ8BtT6QPdTWOUd1gklg0JFpYwcGvOCHL1SMmvgO8uKr
-            jNq1QgZp8Xd3WJf3iIoc1RXpL0qxOKDdQc5cnok5Fe9ZPZsmNscpelhBUblVqbMA
-            jDI7jj11Hc6T+wlvklmgs/Hz9LdfmWJnXLrQjQIDAQABAoIBAAskPkPvFoHkOkNx
-            RrW1tZ8jypQe8kM+XV8rmVdHbVZSO4OMZkTwwyGLwbvJSgHEQ1Tde+d7jRopDFQq
-            aj3tGoHVcZXJ3MerKF/Uw7I97a0Ng/X7zCKdUNrPkr4CjIKHDxx4BlwICyyObgo0
-            8sWbBx7uddkzNI5b2FKVMrn0UIr7ZB2wVjPRNHE8GBPv35IBZbYuIaSeYzfaYGmg
-            8AuPPiF/Al/cPTQ2aZ7cgWzCr6f/s2w/26BxdzkP4dfi2+qzvrvzEMiKO4422jzI
-            Bq5/B2W1c+BUTstrUK0uU6VzVP+dJovbB9RhOwkH078K6nKPAP0lFHef88D2fPjZ
-            jVgVx10CgYEA23I5WxHsrryGTyzxcFCWmQ8BT2KaIqlYuv2xZLPbZdGmRTVjE1dj
-            yhtUOMrYaYmPF1XeDjM8tO9wWsWx4IuKacXsiw0AOw6NU/m9niJ+xm3Bl0BGDJb2
-            9InsQuQuqpMMsW5m3DFId0UlAKjlvAwqL0qtBM/aA5eM0DV5ymW6VQcCgYEAtVpX
-            5vAheh4QUN0vnNMvSBLuPG2blKMObFUMaBCpSO6nXbmrTsWfUlzeGXSqjPv4jzBE
-            /UI6/NwzQC6DYPnfa6h3DOzRmdQWH/MrODn6g3Sy1a3BVBQFzbCdmCtIk5YrrdLk
-            moyrxju/9FPYP3ZzXC1mbi3eFzqnGky3YvBmfMsCgYEA0ePHfhZ/1YVVxQbMistZ
-            r12NuDssB7kHuBoMALCSSSmjqZBticNNG7LV9Ff3c8HxTbWAZP6WssxNH1T1VDrD
-            EXYQT9MIhHPfsxEsTsLZlLrHrf34wfPmknAUvMn45IcvXcmlsjelAwbsZFwnF5xf
-            AMqg//g5orPiKAbtzStNdCMCgYAO7/AJj4HSYyOI5Y8EZcihMR36UDTeW0fW2HJ7
-            J9Qps66JY7+eb1yeFhQdGKTrk913PcyQ56GgLirygGJF3I7weSHFKMRi3TstSoQm
-            z2+44CXSv8sKt9N6i6+PVxFVRqs2WAaITEnhvA4le7p2D7WUxBCJxrFiTGxzGBqK
-            xa5LXQKBgQCA1S0aMb6nAMqt6r3M8Wqt7/WWofPWonX2UQOm59pLoNTgJHheKRq0
-            eYo18cPMwBEtnxfQYFAwuvz2UpiQlAZpQJ+MkTrexSW/HP3zofLV8P/9gwWWbNNE
-            zAjZykPrFObQ5gN9P6jHPdLLPWK9oxhSayFPC93u2ekQ36/fagXVNQ==
-            -----END RSA PRIVATE KEY-----
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           ARGS: '-rltgoDzvO --delete'
           SOURCE: './'
           REMOTE_HOST: 'ec2-54-163-36-0.compute-1.amazonaws.com'
