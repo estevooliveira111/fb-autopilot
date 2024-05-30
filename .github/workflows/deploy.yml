@@ -52,6 +52,6 @@ jobs:
             -----END RSA PRIVATE KEY-----
           ARGS: '-rltgoDzvO --delete'
           SOURCE: './'
-          REMOTE_HOST: '89.116.167.34'
+          REMOTE_HOST: 'ec2-54-163-36-0.compute-1.amazonaws.com'
           REMOTE_USER: 'ec2-user'
           TARGET: '/home/ec2-user/www'
