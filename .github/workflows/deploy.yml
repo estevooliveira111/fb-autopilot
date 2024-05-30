@@ -59,3 +59,13 @@ jobs:
           REMOTE_HOST: "ec2-54-163-36-0.compute-1.amazonaws.com"
           REMOTE_USER: "ec2-user"
           TARGET: '/home/ec2-user/www'
+
+      - name: Execute docker-compose on EC2
+        uses: easingthemes/ssh-deploy@main
+        with:
+          host: "ec2-54-163-36-0.compute-1.amazonaws.com"
+          username: "ec2-user"
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /home/ec2-user/www
+            docker-compose up -d --build
