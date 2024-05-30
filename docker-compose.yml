@@ -1,0 +1,13 @@
+version: '3.5'
+
+services:
+
+  app11:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nest-docker-postgres11
+    ports:
+      - '3000:4000'
+    volumes:
+      - ./:/app
