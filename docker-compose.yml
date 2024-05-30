@@ -2,12 +2,12 @@ version: '3.5'
 
 services:
 
-  app11:
+  bot-whats:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: nest-docker-postgres11
+    container_name: bot-whats
     ports:
-      - '3000:4000'
+      - '80:4000'
     volumes:
       - ./:/app

@@ -19,12 +19,22 @@ jobs:
       - name: Checkout the files
         uses: actions/checkout@v3
 
-      - name: Copy files with SSH
+      - name: Copy files to EC2
         uses: easingthemes/ssh-deploy@main
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           ARGS: '-rltgoDzvO --delete'
           SOURCE: './'
-          REMOTE_HOST: 'ec2-54-163-36-0.compute-1.amazonaws.com'
-          REMOTE_USER: 'ec2-user'
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
           TARGET: '/home/ec2-user/www'
+
+      - name: Execute docker-compose on EC2
+        uses: appleboy/ssh-action@v0.1.8
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ${{ secrets.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /home/ec2-user/www
+            docker-compose up -d --build
