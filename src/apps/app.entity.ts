@@ -1,4 +1,3 @@
-// user.entity.ts
 export class App {
     id: number;
     txid: string;
