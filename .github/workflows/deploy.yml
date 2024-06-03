@@ -28,6 +28,3 @@ jobs:
           REMOTE_HOST: 'ec2-54-163-36-0.compute-1.amazonaws.com'
           REMOTE_USER: 'ec2-user'
           TARGET: '/home/ec2-user/www'
-          SCRIPT_AFTER: |
-            cd /home/ec2-user/www
-            docker-compose up -d --build
