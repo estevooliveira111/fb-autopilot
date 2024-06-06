@@ -31,6 +31,7 @@ export class BotService implements OnModuleInit {
     });
 
     this.client.on('message', (msg) => {
+      console.log(msg);
       this.logger.verbose(`${msg.from}: ${msg.body}`);
       if (msg.body.toLowerCase() === '!ping') {
         msg.reply(
