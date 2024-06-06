@@ -24,5 +24,4 @@ export class BotController {
     response.setHeader('Content-Type', 'image/png');
     QRCode.toFileStream(response, this.qrCode);
   }
-
 }

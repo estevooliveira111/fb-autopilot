@@ -1,11 +1,9 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Client, LocalAuth } from 'whatsapp-web.js';
-import * as dotenv from 'dotenv';
-dotenv.config();
 
-const domain = process.env.DOMAIN || 'http://localhost';
-const port = process.env.PORT || 8080;
+const domain = 'http://localhost';
+const port = 8080;
 
 @Injectable()
 export class BotService implements OnModuleInit {
