@@ -1,8 +1,7 @@
-.PHONY: install lint format test test-device check check-all
+.PHONY: install lint format test test-device check check-all start service-install service-status service-uninstall
 
 install:
-	uv sync
-	uv run pre-commit install
+	./scripts/setup.sh
 
 lint:
 	uv run ruff check .
@@ -21,3 +20,15 @@ test-device:
 check: lint test
 
 check-all: check test-device
+
+start:
+	uv run python -m fb_autos
+
+service-install:
+	./scripts/install_service.sh
+
+service-status:
+	./scripts/install_service.sh --status
+
+service-uninstall:
+	./scripts/install_service.sh --uninstall
