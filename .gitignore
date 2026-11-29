@@ -1,2 +1,13 @@
 .todo.md
 PLANO.md
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+data/
+logs/
+.env
+.claude/settings.local.json
