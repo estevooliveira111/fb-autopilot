@@ -33,6 +33,8 @@ packages = ["src/fb_autos"]
 testpaths = ["tests"]
 markers = [
     "device: precisa do celular real plugado no USB (não roda no CI)",
+    "macos: só roda no macOS",
+    "ubuntu: só roda no Ubuntu",
 ]
 addopts = "-ra --strict-markers"
 

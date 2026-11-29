@@ -1,0 +1,32 @@
+# Configuração do fb-autos. Depois de editar, reinicie o serviço.
+
+reply_message: >
+  Uso apenas o Instagram para conversar. Me chama lá no @danieleamaral_bjj
+  ou clique no link: https://www.instagram.com/danieleamaral_bjj
+
+cycle_minutes: [5, 10]            # intervalo aleatório entre ciclos
+
+friends:
+  enabled: true
+  max_per_cycle: 10
+  max_per_hour: 30
+  max_per_day: 150
+  delay_seconds: [15, 45]         # pausa entre cada "Confirmar"
+
+messenger:
+  enabled: true
+  include_message_requests: true
+  max_per_hour: 40
+  delay_seconds: [10, 30]
+
+active_hours: ["07:00", "23:00"]  # fora disso, não faz nada
+checkpoint_pause_hours: 24        # pausa se o Facebook pedir verificação
+dry_run: true                     # true = só registra no log o que faria. Mude para false quando validar.
+
+# device_serial: R58M123ABC       # só se houver mais de um celular plugado
+db_path: data/fb_autos.db
+log_dir: logs
+
+alerts:
+  local_notifications: true
+  # telegram_token e telegram_chat_id: prefira as variáveis TELEGRAM_TOKEN e TELEGRAM_CHAT_ID

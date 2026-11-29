@@ -1,0 +1,14 @@
+[Unit]
+Description=fb-autos: automação do Facebook e Messenger pelo celular Android
+
+[Service]
+Type=simple
+WorkingDirectory={{PROJECT_DIR}}
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=FB_AUTOS_CONFIG={{PROJECT_DIR}}/config.yaml
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --why=fb-autos {{UV}} run --project {{PROJECT_DIR}} python -m fb_autos
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

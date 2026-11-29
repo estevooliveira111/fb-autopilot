@@ -3,6 +3,8 @@
 import subprocess
 from dataclasses import dataclass
 
+from fb_autos import platform
+
 FACEBOOK_PKG = "com.facebook.katana"
 MESSENGER_PKG = "com.facebook.orca"
 
@@ -17,15 +19,20 @@ class Device:
     state: str  # "device", "unauthorized", "offline"...
 
 
+def install_hint() -> str:
+    try:
+        return platform.adb_install_hint(platform.current())
+    except platform.UnsupportedPlatform:
+        return "o Android platform-tools do seu sistema"
+
+
 def run(*args: str, timeout: float = 30) -> str:
     try:
         result = subprocess.run(
             ["adb", *args], capture_output=True, text=True, timeout=timeout, check=False
         )
     except FileNotFoundError as exc:
-        raise AdbError(
-            "adb não encontrado. Instale com: brew install android-platform-tools"
-        ) from exc
+        raise AdbError(f"adb não encontrado. Instale com: {install_hint()}") from exc
     except subprocess.TimeoutExpired as exc:
         raise AdbError(f"adb {' '.join(args)} demorou mais que {timeout}s") from exc
     if result.returncode != 0:

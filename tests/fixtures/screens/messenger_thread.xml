@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.facebook.orca" content-desc="" clickable="false" bounds="[0,0][1080,100]">
+    <node index="0" text="Diego Rocha" resource-id="" class="android.widget.TextView" package="com.facebook.orca" content-desc="" clickable="false" bounds="[0,100][1080,200]" />
+    <node index="1" text="Oi, tudo bem?" resource-id="" class="android.widget.TextView" package="com.facebook.orca" content-desc="" clickable="false" bounds="[0,200][1080,300]" />
+    <node index="2" text="Mensagem" resource-id="" class="android.widget.EditText" package="com.facebook.orca" content-desc="" clickable="true" bounds="[0,300][1080,400]" />
+    <node index="3" text="" resource-id="" class="android.widget.Button" package="com.facebook.orca" content-desc="Enviar" clickable="true" bounds="[0,400][1080,500]" />
+  </node>
+</hierarchy>

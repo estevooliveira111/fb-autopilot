@@ -73,12 +73,22 @@ def test_run_nonzero_raises():
         adb.run("devices")
 
 
-def test_run_adb_missing():
+@pytest.mark.parametrize(
+    "os_name,hint",
+    [("macos", "brew install --cask android-platform-tools"), ("ubuntu", "sudo apt install")],
+)
+def test_run_adb_missing_shows_install_hint(os_name, hint):
     with (
+        patch("fb_autos.platform.current", return_value=os_name),
         patch("subprocess.run", side_effect=FileNotFoundError),
-        pytest.raises(adb.AdbError, match="brew install android-platform-tools"),
+        pytest.raises(adb.AdbError, match=hint),
     ):
         adb.run("devices")
+
+
+def test_install_hint_unsupported_os():
+    with patch("fb_autos.platform.current", side_effect=adb.platform.UnsupportedPlatform):
+        assert "platform-tools" in adb.install_hint()
 
 
 def test_run_timeout():

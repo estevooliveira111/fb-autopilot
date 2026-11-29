@@ -62,3 +62,14 @@ def test_apps_logged_in(device):  # 0.9
     assert d(textContains="Amigos").exists or d(descriptionContains="Amigos").exists, (
         "Facebook não está em português (pt-BR)"
     )
+
+
+@pytest.mark.ubuntu
+def test_udev_permission():  # 0.1b
+    import grp
+    import os
+
+    groups = {grp.getgrgid(g).gr_name for g in os.getgroups()}
+    assert "plugdev" in groups, "Adicione o usuário ao grupo: sudo usermod -aG plugdev $USER"
+    found = adb.devices()
+    assert all(d.state != "no" for d in found), "adb sem permissão no USB: confira as regras udev"
